@@ -1,0 +1,29 @@
+# Immigration, explained plainly
+
+A static site (no build step) that works on GitHub Pages.
+
+## Put it online
+
+1. On GitHub, create a new repository, for example `immigration`.
+2. Upload every file from this folder (`index.html`, `style.css`, `app.js`, `data.js`, `config.js`, `README.md`).
+3. Repository **Settings > Pages**. Under "Build and deployment" choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
+4. After a minute the site is at `https://<your-username>.github.io/<repo-name>/`.
+
+To preview locally: open `index.html` in a browser.
+
+## Files
+
+| File | What to edit |
+|---|---|
+| `config.js` | Your email, languages, status wording, and the three switches that control what the site claims about your services. **Start here.** |
+| `data.js` | Every pathway: text, emoji sticker, animation, and which temporary visas lead to which green card paths. |
+| `index.html` | Page text such as the hero, "My story", and the "Stay safe" list. |
+| `style.css` | Colors (top of file), fonts, animations. |
+| `app.js` | Logic. You rarely need to touch it. |
+
+## Before you promote this publicly
+
+- **Who can give U.S. immigration advice.** Representing people in U.S. immigration matters generally requires admission to a U.S. state bar, or working under a DOJ-accredited organization. A foreign law license does not give that authority. Keep `admittedInUS` and `consultationsOpen` set to `false` until that is true, and check your state bar's advertising rules (for Connecticut, the Rules of Professional Conduct on communications about legal services).
+- **Feedback.** Only publish feedback from real clients who agreed to be quoted, and check your bar's rules on testimonials. Keep `showFeedback` false until then.
+- **Confidential information.** GitHub Pages is a static site. Do not add forms that collect case details. When you offer paid, private services, use a proper secure intake and client portal.
+- **Accuracy.** Immigration fees, forms and wait times change. The site keeps wording general on purpose. Review each pathway in `data.js` before launch and add the date you last checked.
