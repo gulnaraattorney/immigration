@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Immigration, explained plainly | Gulnara Toregeldi</title>
-  <meta name="description" content="An interactive map of U.S. immigration pathways, in plain language, by Gulnara Toregeldi.">
+  <title>Welcome | Gulnara Toregeldi</title>
+  <meta name="description" content="An interactive guide to the U.S. immigration system, in plain language, by Gulnara Toregeldi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+
+<div class="demo-bar" id="demo-bar" hidden></div>
 
 <header class="nav">
   <a class="brand" href="#top">Gulnara Toregeldi</a>
   <nav>
-    <a href="#tree-section">The tree</a>
+    <a href="#system">U.S. immigration system</a>
     <a href="#story">My story</a>
     <a href="#how">How I work</a>
     <a href="#safe">Stay safe</a>
@@ -23,25 +26,44 @@
   </nav>
 </header>
 
-<main id="top">
+<main>
 
-  <section class="hero">
-    <p class="greet"><span>Сәлем.</span> <span>Привет.</span> <span>Hello.</span></p>
-    <h1>U.S. immigration, explained plainly.</h1>
-    <p class="sub">
-      I'm Gulnara. I built this for people who are trying to understand the system
-      on their own, before they spend money on it. Start at the bottom of the tree
-      and follow the arrows up.
-    </p>
-    <a class="btn" href="#tree-section">Explore the tree</a>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 id="w-en" class="rise"></h1>
+        <ul class="welcome-langs">
+          <li lang="ru" class="rise d1"><span class="tag">RU</span><span id="w-ru"></span></li>
+          <li lang="kk" class="rise d2"><span class="tag">KZ</span><span id="w-kk"></span></li>
+          <li lang="tr" class="rise d3"><span class="tag">TR</span><span id="w-tr"></span></li>
+        </ul>
+        <div class="hero-intro rise d4">
+          <p><strong>I'm Gulnara, and I'm an immigrant too.</strong> I know how hard this road is. Legal advice is hard to find and very expensive, but you can do many of the first steps yourself.</p>
+          <p>I built this site for immigrant communities. I'll show you how the system works, one path at a time. Please use it as a learning tool. If you have questions about your own situation, write to me.</p>
+        </div>
+        <div class="hero-cta rise d5">
+          <a class="btn" href="#system">Start learning</a>
+          <a class="btn ghost" href="#contact">Write to me</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img class="cutout" src="img/hero-cutout.png" alt="Gulnara smiling and welcoming you" width="896" height="1400">
+        <span class="sticker-float s1" aria-hidden="true">🗽</span>
+        <span class="sticker-float s2" aria-hidden="true">🪪</span>
+        <span class="sticker-float s3" aria-hidden="true">🕊️</span>
+        <span class="hello-bubble" aria-hidden="true">Сәлем! Привет! Merhaba! Hello!</span>
+      </div>
+    </div>
   </section>
 
-  <section id="tree-section" class="wrap">
-    <h2>The immigration tree</h2>
+  <!-- THE SYSTEM -->
+  <section id="system" class="wrap reveal">
+    <h2>The U.S. immigration system</h2>
     <p class="lead">
-      Citizenship is at the top. Most people reach it through a green card.
-      There are several branches to a green card, and many people start on a temporary visa at the roots.
-      Tap anything to read it.
+      Many people start on a temporary visa, move to a green card, and some later become citizens.
+      Follow the arrows, and tap any card to see how that path works.
     </p>
 
     <div class="chooser">
@@ -57,28 +79,76 @@
       <div class="row" id="row-paths"></div>
       <div class="row-roots-wrap">
         <div class="row" id="row-roots"></div>
-        <p class="rootlabel">The roots: temporary visas where many people start</p>
+        <p class="rootlabel">Where many people start: temporary visas</p>
       </div>
     </div>
   </section>
 
-  <section id="story" class="wrap story">
-    <h2>My story</h2>
-    <!-- EDIT: replace with your own words. Keep it short and true. -->
-    <p>I grew up in a village in Kazakhstan. I studied law in Almaty, in London and in Hartford, and I practiced in Kazakhstan for several years before coming to the United States.</p>
-    <p>Learning a legal system from the outside is slow and expensive, and I do not think it needs to be. This site is where I put what I have learned, so that you can understand your options before you decide who to trust.</p>
-    <p><a href="https://gulnaraattorney.github.io/bio/">Read my full background</a></p>
-    <div class="langs" id="langs"></div>
+  <!-- MY STORY -->
+  <section id="story" class="wrap">
+    <h2 class="reveal">My story</h2>
+
+    <article class="chapter reveal">
+      <figure class="frame f-arch">
+        <img src="img/immigrant.jpg" alt="Gulnara in a Kazakh waistcoat and earrings, holding a small Kazakhstan flag" loading="lazy">
+      </figure>
+      <div class="ch-text">
+        <p class="kicker">Where it started</p>
+        <h3>I'm an immigrant too</h3>
+        <p>I grew up in a village in Kazakhstan. Since then I have studied in Poland, the United Kingdom and the United States, and worked in several legal systems. I know how hard it is to find your way in one that isn't yours.</p>
+        <p class="langs-line" id="langs"></p>
+      </div>
+    </article>
+
+    <article class="chapter reverse reveal">
+      <figure class="frame f-circle tilt-r">
+        <img src="img/london.jpg" alt="Gulnara in front of Tower Bridge in London at night" loading="lazy">
+      </figure>
+      <div class="ch-text">
+        <p class="kicker">2017 – 2019 · London</p>
+        <h3>The Bolashak scholarship</h3>
+        <p>In 2017 I won the Bolashak international scholarship. I studied at INTO Gloucestershire, then finished my LL.M. at University College London in 2019.</p>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <figure class="frame f-wide tilt-l">
+        <img src="img/kazakhstan.jpg" alt="Gulnara with colleagues at a professional gathering in Kazakhstan" loading="lazy">
+      </figure>
+      <div class="ch-text">
+        <p class="kicker">2022 – today · Kazakhstan</p>
+        <h3>Licensed to practice law in Kazakhstan</h3>
+        <p>I became a licensed attorney in 2022 and represented clients in civil, criminal and administrative cases in Almaty and Shymkent. In 2023 I gained rights of audience at the AIFC Court in Astana. I am still licensed to practice law in Kazakhstan.</p>
+      </div>
+    </article>
+
+    <article class="chapter reverse reveal">
+      <figure class="frame f-arch">
+        <img src="img/gown.jpg" alt="Gulnara kneeling to receive her academic hood at her UConn Law graduation" loading="lazy">
+      </figure>
+      <div class="ch-text">
+        <p class="kicker">2025 – 2026 · Connecticut</p>
+        <h3>A U.S. law degree</h3>
+        <p>I completed my LL.M. in U.S. Legal Studies at UConn Law in 2026. I worked on U.S. immigration matters, including asylum applications (Form I-589), EB-2 NIW petitions, adjustment of status, work authorization and removal-defense research. I am a member of AILA and the American Bar Association.</p>
+        <p><a href="https://gulnaraattorney.github.io/bio/">Read my full background</a></p>
+      </div>
+    </article>
   </section>
 
+  <!-- HOW I WORK -->
   <section id="how" class="wrap">
-    <h2>How I work</h2>
-    <p class="lead">Free education first. Personal attention where it matters.</p>
-    <div class="cards">
+    <div class="banner reveal">
+      <img class="avatar" src="img/hero-cutout.png" alt="" aria-hidden="true">
+      <div>
+        <h2 id="how-title">How I work</h2>
+        <p class="lead">Free education first. Personal attention where it matters.</p>
+      </div>
+    </div>
+    <div class="cards reveal">
       <article class="card">
         <span class="badge ok">Free</span>
         <h3>The map and the guides</h3>
-        <p>The tree on this page and the short guides behind each path. No account, no email required.</p>
+        <p>The pathways on this page and the short guides behind each one. No account, no email required.</p>
       </article>
       <article class="card">
         <span class="badge" id="badge-guided">Opening soon</span>
@@ -94,26 +164,32 @@
     <p class="note" id="status-note"></p>
   </section>
 
-  <section id="feedback" class="wrap">
+  <!-- FEEDBACK: shown only when config.js has real entries -->
+  <section id="feedback" class="wrap reveal">
     <h2>What people say</h2>
     <div class="cards" id="feedback-list"></div>
   </section>
 
-  <section id="safe" class="wrap safe">
+  <section id="safe" class="wrap safe reveal">
     <h2>Stay safe</h2>
     <ul class="safe-list">
       <li><strong>Only a licensed lawyer or a DOJ-accredited representative can give U.S. immigration legal advice.</strong> Be careful with "notarios", consultants and anyone who guarantees a result.</li>
       <li><strong>The diversity lottery is free to enter</strong>, and only on the official State Department site: <a href="https://dvprogram.state.gov" rel="noopener">dvprogram.state.gov</a>.</li>
       <li><strong>Use official sources for forms and fees:</strong> <a href="https://www.uscis.gov" rel="noopener">uscis.gov</a>. Learn how to <a href="https://www.uscis.gov/avoid-scams" rel="noopener">avoid scams</a>.</li>
-      <li><strong>Never sign a form you do not understand</strong>, and never let anyone else file under a false story.</li>
+      <li><strong>Never sign a form you do not understand</strong>, and never let anyone file under a false story.</li>
     </ul>
   </section>
 
-  <section id="contact" class="wrap contact">
-    <h2>Contact</h2>
-    <p>Write to me in Kazakh, Russian or English.</p>
-    <p><a class="btn" id="mail-btn" href="#">Send an email</a></p>
-    <p class="note">Please do not send confidential case details by email until we have agreed how to share them securely.</p>
+  <section id="contact" class="wrap contact reveal">
+    <figure class="frame f-circle contact-photo">
+      <img src="img/contact.jpg" alt="Portrait of Gulnara in a black jacket" loading="lazy">
+    </figure>
+    <div>
+      <h2>Let's talk</h2>
+      <p>Write to me in Kazakh, Russian, Turkish or English.</p>
+      <p><a class="btn" id="mail-btn" href="#">Send an email</a></p>
+      <p class="note">Please do not send confidential case details by email until we have agreed how to share them securely.</p>
+    </div>
   </section>
 
 </main>

@@ -98,17 +98,17 @@
 
   /* ---------- "which sounds like me" chooser ---------- */
   var PICKS = [
-    ["I'm studying in the U.S.", ['f1', 'h1b', 'o1', 'niw']],
-    ["I have a job offer", ['h1b', 'eb2', 'eb3']],
-    ["I'm very strong in my field", ['o1', 'eb1', 'niw']],
-    ["My company is transferring me", ['l1', 'eb1']],
-    ["My spouse, parent or child is a U.S. citizen", ['family-ir']],
-    ["I have other family here", ['family-pref']],
-    ["I'm afraid to go home", ['asylum']],
-    ["A family member is abusing me", ['vawa']],
-    ["I was a victim of a crime or trafficking", ['utvisa']],
-    ["I want to enter the lottery", ['lottery']],
-    ["I want to invest", ['eb5']]
+    ["📚 I'm studying in the U.S.", ['f1', 'h1b', 'o1', 'niw']],
+    ["💼 I have a job offer", ['h1b', 'eb2', 'eb3']],
+    ["🌟 I'm very strong in my field", ['o1', 'eb1', 'niw']],
+    ["🏢 My company is transferring me", ['l1', 'eb1']],
+    ["💍 My spouse, parent or child is a U.S. citizen", ['family-ir']],
+    ["👨‍👩‍👧 I have other family here", ['family-pref']],
+    ["🕊️ I'm afraid to go home", ['asylum']],
+    ["🛡️ A family member is abusing me", ['vawa']],
+    ["🤝 I was a victim of a crime or trafficking", ['utvisa']],
+    ["🎟️ I want to enter the lottery", ['lottery']],
+    ["💡 I want to invest", ['eb5']]
   ];
 
   function buildChooser() {
@@ -199,37 +199,59 @@
 
   /* ---------- page copy driven by config ---------- */
   function applyConfig() {
+    var w = S.admittedInUS ? S.welcome.practice : S.welcome.education;
+    $('#w-en').textContent = w.en;
+    $('#w-ru').textContent = w.ru;
+    $('#w-kk').textContent = w.kk;
+    $('#w-tr').textContent = w.tr;
+    document.title = w.en.replace('!', '') + ' | ' + S.name;
+
+    if (S.demoBanner) { var d = $('#demo-bar'); d.textContent = S.demoText; d.hidden = false; }
+
     $('#year').textContent = new Date().getFullYear();
-    $('#status-note').textContent = S.statusNote;
+    var note = S.admittedInUS ? S.statusNotePractice : S.statusNote;
+    $('#status-note').textContent = note;
     $('#mail-btn').href = mailHref('Hello from the website');
 
     var langs = $('#langs');
-    langs.innerHTML = '<p><strong>I work in:</strong> ' + S.languages.join(', ') + '.</p>' +
-                      '<p><strong>I want to be useful to:</strong> ' + S.communities.join(', ') + '.</p>';
+    langs.innerHTML = '<strong>I work in:</strong> ' + S.languages.join(', ') + '.<br>' +
+                      '<strong>I want to be useful to:</strong> ' + S.communities.join(', ') + '.';
 
-    if (S.consultationsOpen && S.admittedInUS) {
-      var g = $('#badge-guided'); g.textContent = 'Paid, fixed fee'; g.classList.add('ok');
-    }
     if (S.admittedInUS) {
+      $('#how-title').textContent = 'How my practice works';
       var r = $('#badge-rep'); r.textContent = 'Available'; r.classList.add('ok');
+      if (S.consultationsOpen) { var g = $('#badge-guided'); g.textContent = 'Fixed fee'; g.classList.add('ok'); }
     }
 
     var fb = $('#feedback');
-    if (S.showFeedback && S.feedback && S.feedback.length) {
+    if (S.feedback && S.feedback.length) {
       var list = $('#feedback-list');
       S.feedback.forEach(function (f) {
-        list.append(el('article', 'card',
-          '<p class="quote">"' + f.quote + '"</p><p class="who">' + f.name + (f.note ? ', ' + f.note : '') + '</p>'));
+        var c = el('article', 'card');
+        var q = el('p', 'quote'); q.textContent = '\u201C' + f.quote + '\u201D';
+        var who = el('p', 'who'); who.textContent = f.name + (f.note ? ', ' + f.note : '');
+        c.append(q, who); list.append(c);
       });
     } else {
       fb.remove();
     }
   }
 
+  /* ---------- gentle reveal on scroll ---------- */
+  function reveals() {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (i) { i.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (i) { io.observe(i); });
+  }
+
   /* ---------- go ---------- */
   buildTree();
   buildChooser();
   applyConfig();
+  reveals();
   drawEdges();
   window.addEventListener('resize', drawEdges);
   window.addEventListener('load', drawEdges);

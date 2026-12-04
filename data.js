@@ -16,7 +16,7 @@ window.GROUPS = {
 window.NODES = [
   {
     id: "citizen", group: "core", emoji: "🗽", anim: "pop",
-    name: "U.S. citizenship", tag: "The top of the tree.",
+    name: "U.S. citizenship", tag: "Where many people are headed.",
     forWho: "Green card holders who have lived in the U.S. long enough and meet the requirements.",
     how: [
       "Hold a green card for 5 years (3 years if you are married to a U.S. citizen and living with them).",
@@ -34,7 +34,7 @@ window.NODES = [
   },
   {
     id: "greencard", group: "core", emoji: "🪪", anim: "bob",
-    name: "Green card", tag: "The trunk. Almost every path passes through here.",
+    name: "Green card", tag: "Almost every path leads through here.",
     forWho: "People who are allowed to live and work in the U.S. permanently.",
     how: [
       "Someone files a petition for you (an employer or a family member), or you self-petition in categories that allow it.",
