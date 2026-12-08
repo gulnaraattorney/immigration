@@ -18,7 +18,8 @@
 <header class="nav">
   <a class="brand" href="#top">Gulnara Toregeldi</a>
   <nav>
-    <a href="#system">U.S. immigration system</a>
+    <a href="#find">Find my path</a>
+    <a href="#system">The map</a>
     <a href="#story">My story</a>
     <a href="#how">How I work</a>
     <a href="#safe">Stay safe</a>
@@ -50,7 +51,7 @@
           <p>I built this site for immigrant communities. I'll show you how the system works, one path at a time. Please use it as a learning tool. If you have questions about your own situation, write to me.</p>
         </div>
         <div class="hero-cta rise d5">
-          <a class="btn" href="#system">Start learning</a>
+          <a class="btn" href="#find">Find my path</a>
           <a class="btn ghost" href="#contact">Write to me</a>
         </div>
       </div>
@@ -80,19 +81,20 @@
     </ul>
   </section>
 
+  <!-- FIND MY PATH -->
+  <section id="find" class="wrap">
+    <h2>Find my path</h2>
+    <p class="lead">Answer a few questions. You will get the pathways that may fit, the documents to collect first, and the forms in order. It is a learning tool: it shows you what to prepare and what to check.</p>
+    <div id="navigator" class="navigator" aria-live="polite"></div>
+  </section>
+
   <!-- THE SYSTEM -->
   <section id="system" class="wrap reveal">
-    <h2>The U.S. immigration system</h2>
+    <h2>The map</h2>
     <p class="lead">
       Many people start on a temporary visa, move to a green card, and some later become citizens.
-      Follow the arrows, and tap any card to see how that path works.
+      Follow the arrows. Tap any card to open its checklist.
     </p>
-
-    <div class="chooser">
-      <p class="chooser-label">Not sure where to look? Pick what sounds like you:</p>
-      <div class="chips" id="chips"></div>
-      <p class="chooser-msg" id="chooser-msg" hidden></p>
-    </div>
 
     <div class="tree" id="tree">
       <svg class="edges" id="edges" aria-hidden="true"></svg>
@@ -224,6 +226,8 @@
   <p>© <span id="year"></span> Gulnara Toregeldi</p>
 </footer>
 
+<div id="printsheet" aria-hidden="true"></div>
+
 <dialog id="dlg" aria-labelledby="dlg-title">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <div id="dlg-body"></div>
@@ -231,6 +235,9 @@
 
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="pathways.js"></script>
+<script src="engine.js"></script>
+<script src="workbench.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
