@@ -112,7 +112,7 @@
   ];
 
   function buildChooser() {
-    var box = $('#chips');
+    var box = $('#chips'); if (!box) return;
     PICKS.forEach(function (p) {
       var c = el('button', 'chip', p[0]);
       c.type = 'button';
@@ -153,6 +153,7 @@
   }
 
   function openDetail(id) {
+    if (window.WORKBENCH) { window.WORKBENCH.open(id); return; }
     var n = byId[id];
     var from = cameFrom(id);
     var goes = (n.leadsTo || []);
