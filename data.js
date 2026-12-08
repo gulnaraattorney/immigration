@@ -71,14 +71,14 @@ window.NODES = [
   {
     id: "eb2", group: "work", emoji: "🧑‍💻", anim: "bob",
     name: "EB-2", tag: "Advanced degree or exceptional ability, with an employer.",
-    forWho: "Professionals with a master's degree or higher (or a bachelor's plus five years of progressive experience), or people with exceptional ability.",
+    forWho: "Professionals with a master’s degree or higher (or a bachelor’s plus five years of progressive experience), or people with exceptional ability.",
     how: [
       "An employer sponsors you.",
       "The employer usually gets a PERM labor certification first, to show no qualified U.S. worker is available.",
       "The employer files Form I-140.",
       "When your priority date is current, you apply for the green card."
     ],
-    example: "A software engineer with a master's degree whose company decides to sponsor.",
+    example: "A software engineer with a master’s degree whose company decides to sponsor.",
     watch: [
       "Waiting times depend on your country of birth and the Visa Bulletin.",
       "You generally need to keep a valid status while you wait. Plan the sequence early."
@@ -104,14 +104,14 @@ window.NODES = [
   {
     id: "eb3", group: "work", emoji: "🛠️", anim: "wiggle",
     name: "EB-3", tag: "Skilled workers, professionals and other workers.",
-    forWho: "Skilled workers (at least two years of training or experience), professionals with a bachelor's degree, and other workers.",
+    forWho: "Skilled workers (at least two years of training or experience), professionals with a bachelor’s degree, and other workers.",
     how: [
       "An employer sponsors you.",
       "The employer completes PERM labor certification.",
       "The employer files Form I-140.",
       "When your priority date is current, you apply for the green card."
     ],
-    example: "A software engineer with a bachelor's degree, a nurse, or a skilled tradesperson with an employer ready to sponsor.",
+    example: "A software engineer with a bachelor’s degree, a nurse, or a skilled tradesperson with an employer ready to sponsor.",
     watch: [
       "Some people qualify for EB-2 and EB-3 at the same time. Which is better depends on the Visa Bulletin for your country.",
       "Your job offer is the foundation. If the employer changes plans, the case can stall."
@@ -253,7 +253,7 @@ window.NODES = [
     example: "A graduate student who works on OPT and looks for an employer who will sponsor an H-1B.",
     watch: [
       "F-1 status has strict rules about enrollment and work. Small mistakes can end your status.",
-      "Talk to the school's international office, and a lawyer before changing your plans."
+      "Talk to the school’s international office, and a lawyer before changing your plans."
     ],
     forms: "I-20, I-765 (OPT)",
     leadsTo: ["h1b", "o1", "niw"]
@@ -261,7 +261,7 @@ window.NODES = [
   {
     id: "h1b", group: "temp", emoji: "💻", anim: "bob",
     name: "H-1B", tag: "Specialty work with an employer sponsor.",
-    forWho: "Workers in jobs that require at least a bachelor's degree in a specific field.",
+    forWho: "Workers in jobs that require at least a bachelor’s degree in a specific field.",
     how: [
       "An employer registers you in the annual selection. Not everyone is chosen.",
       "If selected, the employer files the petition.",
@@ -301,7 +301,7 @@ window.NODES = [
       "The company files the petition.",
       "L-1A (managers and executives) and L-1B (specialized knowledge) have different maximum stays."
     ],
-    example: "A manager of a company's Almaty office transferred to its U.S. branch.",
+    example: "A manager of a company’s Almaty office transferred to its U.S. branch.",
     watch: [
       "The U.S. and foreign companies must be genuinely related.",
       "L-1A managers may be able to move to an EB-1C green card."

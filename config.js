@@ -41,7 +41,7 @@ window.SITE = {
   statusNotePractice:
     "[Add your U.S. bar admission here, e.g. state and year.] I am also licensed to practice law in Kazakhstan.",
 
-  languages: ["Kazakh", "Russian", "English"],
+  languages: ["Kazakh", "English", "Russian"],
 
   communities: [
     "Kazakh", "Kyrgyz", "Uzbek", "Tajik", "Ukrainian", "Turkish",
@@ -51,16 +51,16 @@ window.SITE = {
   // The four-language welcome. "education" is used while admittedInUS is false.
   welcome: {
     education: {
-      en: "Welcome to Gulnara's immigration guide!",
+      en: "Welcome to Gulnara’s immigration guide!",
       ru: "Добро пожаловать в иммиграционный путеводитель Гульнары!",
       kk: "Гүлнараның иммиграциялық нұсқаулығына қош келдіңіз!",
-      tr: "Gulnara'nın göçmenlik rehberine hoş geldiniz!"
+      tr: "Gulnara’nın göçmenlik rehberine hoş geldiniz!"
     },
     practice: {
-      en: "Welcome to Gulnara's immigration law firm!",
+      en: "Welcome to Gulnara’s immigration law firm!",
       ru: "Добро пожаловать в иммиграционную юридическую фирму Гульнары!",
       kk: "Гүлнараның иммиграциялық заң фирмасына қош келдіңіз!",
-      tr: "Gulnara'nın göçmenlik hukuku bürosuna hoş geldiniz!"
+      tr: "Gulnara’nın göçmenlik hukuku bürosuna hoş geldiniz!"
     }
   },
 
