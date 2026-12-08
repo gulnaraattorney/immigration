@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 
@@ -22,8 +22,14 @@
     <a href="#story">My story</a>
     <a href="#how">How I work</a>
     <a href="#safe">Stay safe</a>
-    <a href="#contact">Contact</a>
   </nav>
+  <div class="tools">
+    <button class="themebtn" id="themebtn" type="button" aria-label="Switch between dark and light theme">
+      <svg class="ic-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="navcta" href="#contact">Write to me</a>
+  </div>
 </header>
 
 <main>
@@ -56,6 +62,22 @@
         <span class="hello-bubble" aria-hidden="true">Сәлем! Привет! Merhaba! Hello!</span>
       </div>
     </div>
+  </section>
+
+  <!-- AT A GLANCE -->
+  <section class="wrap dash reveal" aria-label="At a glance">
+    <div class="status">
+      <p class="status-top"><span class="live" aria-hidden="true"></span>Right now</p>
+      <p class="status-main">The free guide is open to everyone.</p>
+      <p class="status-sub" id="dash-consult"></p>
+      <ul class="tags" id="dash-tags" aria-label="Communities this guide is for"></ul>
+    </div>
+    <ul class="stats">
+      <li class="stat"><span class="num" id="n-paths">15</span><span class="cap">pathways, from visas to citizenship</span></li>
+      <li class="stat"><span class="num" data-to="4">4</span><span class="cap">languages in the welcome</span></li>
+      <li class="stat"><span class="num" id="n-comm">8</span><span class="cap">communities this guide is for</span></li>
+      <li class="stat"><span class="num txt">Free</span><span class="cap">no account, no email needed</span></li>
+    </ul>
   </section>
 
   <!-- THE SYSTEM -->
